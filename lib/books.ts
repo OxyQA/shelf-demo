@@ -25,3 +25,8 @@ export async function setStatus(userId: string, bookId: string, status: Status):
   );
   return rows.length > 0;
 }
+
+/** Idempotent: deleting a book that's already gone is not an error. */
+export async function deleteBook(userId: string, bookId: string): Promise<void> {
+  await sql("DELETE FROM books WHERE id = $1 AND user_id = $2", [bookId, userId]);
+}
