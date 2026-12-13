@@ -1,0 +1,16 @@
+# How OxyQA signs in to a Shelf preview. Values come from encrypted repo
+# secrets on the OxyQA dashboard; nothing secret is committed here.
+#   TEST_USER_EMAIL     demo@shelf.test
+#   TEST_USER_PASSWORD  same value as the DEMO_USER_PASSWORD env var on Vercel
+login:
+  url: /login
+  steps:
+    - fill: { label: Email, secret: TEST_USER_EMAIL }
+    - fill: { label: Password, secret: TEST_USER_PASSWORD }
+    - click: { role: button, name: Sign in }
+  success:
+    visible: { role: button, name: Sign out }
+  timeoutSec: 30
+# Only needed if Vercel Deployment Protection stays on for previews:
+# headers:
+#   x-vercel-protection-bypass: { secret: VERCEL_BYPASS_TOKEN }

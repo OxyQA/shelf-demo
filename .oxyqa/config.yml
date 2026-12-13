@@ -1,0 +1,23 @@
+# OxyQA settings for the Shelf demo. See the OxyQA install docs.
+maxCases: 8
+commentStyle: grouped
+focusAreas:
+  - the linked issue's acceptance criteria
+skipPaths:
+  - "**/*.lock"
+  - "package-lock.json"
+  - "docs/**"
+
+execution:
+  enabled: true
+  waitForPreview: true
+  previewEnvironments: ["Preview"]   # Vercel preview deployments
+  maxDurationSec: 600
+  failCheckOnError: false
+
+criteria:
+  enabled: true
+  # Criteria come only from the linked GitHub issue. The PR bodies are written
+  # like coding-agent PRs with their own "tested" claims; those are claims, not
+  # requirements, so the PR body is not used as a criteria source.
+  sources: [github]

@@ -1,0 +1,48 @@
+:root {
+  --bg: #faf8f5;
+  --fg: #1f1d1a;
+  --muted: #6b665f;
+  --line: #e4dfd7;
+  --accent: #2f5d50;
+  --danger: #a33a2a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 8px 0 20px; }
+a { color: var(--accent); }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-bottom: 1px solid var(--line); background: #fff;
+}
+.topbar nav { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; color: var(--muted); }
+.brand { font-weight: 700; font-size: 1.1rem; color: var(--fg); text-decoration: none; }
+
+form.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 16px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+input, select, button {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--fg);
+}
+button { cursor: pointer; background: var(--accent); color: #fff; border-color: var(--accent); }
+button.secondary { background: #fff; color: var(--fg); border-color: var(--line); }
+button.danger { background: var(--danger); border-color: var(--danger); }
+button.link { background: none; border: none; color: var(--accent); padding: 0; text-decoration: underline; }
+
+.books { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.books li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.books .title { font-weight: 600; }
+.books .author { color: var(--muted); font-size: 0.9rem; }
+.actions { display: flex; align-items: center; gap: 8px; }
+.empty { color: var(--muted); padding: 24px 0; }
+.error { color: var(--danger); }
+
+.card { max-width: 360px; margin: 64px auto; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.card form { display: flex; flex-direction: column; gap: 12px; }
