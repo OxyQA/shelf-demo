@@ -11,7 +11,6 @@ skipPaths:
 execution:
   enabled: true
   waitForPreview: true
-  previewEnvironments: ["Preview"]   # Vercel preview deployments
   maxDurationSec: 600
   failCheckOnError: false
 
