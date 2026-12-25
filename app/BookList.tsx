@@ -8,6 +8,7 @@ export default function BookList({ books: initial, emptyMessage }: { books: Book
   const router = useRouter();
   const [books, setBooks] = useState(initial);
   const [error, setError] = useState<string | null>(null);
+  const [confirmingId, setConfirmingId] = useState<string | null>(null);
 
   async function changeStatus(book: Book, status: Status) {
     setError(null);
@@ -23,6 +24,19 @@ export default function BookList({ books: initial, emptyMessage }: { books: Book
       return;
     }
     router.refresh();
+  }
+
+  async function deleteBook(book: Book) {
+    setError(null);
+    setConfirmingId(null);
+    // Optimistic: remove right away, put it back if the request fails.
+    const previous = books;
+    setBooks((list) => list.filter((b) => b.id !== book.id));
+    const res = await fetch(`/api/books/${book.id}`, { method: "DELETE" });
+    if (!res.ok) {
+      setBooks(previous);
+      setError(`Couldn't delete “${book.title}”. Please try again.`);
+    }
   }
 
   if (books.length === 0) return <p className="empty">{emptyMessage}</p>;
@@ -41,19 +55,39 @@ export default function BookList({ books: initial, emptyMessage }: { books: Book
               <div className="title">{book.title}</div>
               <div className="author">{book.author}</div>
             </div>
-            <div className="actions">
-              <select
-                aria-label={`Reading status for ${book.title}`}
-                value={book.status}
-                onChange={(e) => changeStatus(book, e.target.value as Status)}
-              >
-                {STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {STATUS_LABELS[s]}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {confirmingId === book.id ? (
+              <div className="confirm" role="group" aria-label={`Confirm deleting ${book.title}`}>
+                <span>Delete “{book.title}”?</span>
+                <button type="button" className="danger" onClick={() => deleteBook(book)}>
+                  Yes, delete
+                </button>
+                <button type="button" className="secondary" onClick={() => setConfirmingId(null)}>
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <div className="actions">
+                <select
+                  aria-label={`Reading status for ${book.title}`}
+                  value={book.status}
+                  onChange={(e) => changeStatus(book, e.target.value as Status)}
+                >
+                  {STATUSES.map((s) => (
+                    <option key={s} value={s}>
+                      {STATUS_LABELS[s]}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="secondary"
+                  aria-label={`Delete ${book.title}`}
+                  onClick={() => setConfirmingId(book.id)}
+                >
+                  Delete
+                </button>
+              </div>
+            )}
           </li>
         ))}
       </ul>
